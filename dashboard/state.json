@@ -2,16 +2,16 @@
   "project": "Globex Workforce — Java 8 to Java 21 Modernization",
   "source_stack": "Java 8 · Spring Boot 2.7 · javax.* · XML config · WAR",
   "target_stack": "Java 21 · Spring Boot 3.x · jakarta.* · Java config · JAR",
-  "status": "not_started",
-  "current_phase": 0,
-  "updated": "2026-06-01T00:00:00Z",
+  "status": "in_progress",
+  "current_phase": 1,
+  "updated": "2026-06-01T17:00:00Z",
   "phases": [
     {
       "id": 1,
       "name": "Intake & Inventory",
-      "status": "pending",
+      "status": "done",
       "summary": "Point Devin at the legacy app; enumerate modules, build files, configs.",
-      "outputs": ["File/module inventory", "Build & dependency manifest"]
+      "outputs": ["File/module inventory", "Build & dependency manifest", "docs/phase1-inventory.md"]
     },
     {
       "id": 2,
@@ -62,7 +62,7 @@
       "after_phase": 1,
       "name": "Human reviews scope",
       "role": "Engineering Lead",
-      "status": "locked",
+      "status": "awaiting_approval",
       "approved_by": null,
       "decision": "Confirm the target app and modernization boundaries."
     },
