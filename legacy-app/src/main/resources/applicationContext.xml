@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Legacy XML bean configuration.
+
+  This file is a holdover from the pre-annotation era and is imported into the
+  application via @ImportResource on AppConfig. Modernization target: delete this
+  file and replace payrollProperties with @ConfigurationProperties bound to
+  application.yml.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="payrollProperties" class="com.globex.workforce.config.PayrollProperties">
+        <property name="companyName" value="Globex Workforce Services"/>
+        <property name="payrollAdminEmail" value="payroll-admin@globex.example"/>
+        <property name="overtimeMultiplier" value="1.5"/>
+    </bean>
+
+</beans>

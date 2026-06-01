@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workforce Java Modernization — Phased Flow with Human Checkpoints</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem 1.75rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    header h1 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.02em; }
+    header p { margin-top: .5rem; font-size: .95rem; color: #94a3b8; }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    #flowchart { width: 100%; overflow-x: auto; }
+    .mermaid svg { margin: 0 auto; display: block; }
+
+    .legend { width: 100%; max-width: 1100px; padding: 0 1rem 2.5rem; }
+    .legend-inner {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .legend-title { font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-right: .5rem; }
+    .legend-item { display: flex; align-items: center; gap: .45rem; font-size: .85rem; color: #334155; }
+    .legend-swatch { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+    .legend-note { width: 100%; font-size: .82rem; color: #64748b; margin-top: .25rem; }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 1rem;
+      font-size: .8rem;
+      color: #94a3b8;
+      border-top: 1px solid #e2e8f0;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Workforce Java Modernization &mdash; Phased Flow</h1>
+    <p>Legacy Java 8 &rarr; modern Java 21 + Spring Boot 3.x, gated by a human checkpoint between every phase</p>
+  </header>
+
+  <main>
+    <div id="flowchart">
+      <pre class="mermaid">
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor':       '#dbeafe',
+    'primaryTextColor':   '#1e293b',
+    'primaryBorderColor': '#3b82f6',
+    'lineColor':          '#64748b',
+    'fontSize':           '15px'
+  },
+  'flowchart': { 'useMaxWidth': false, 'htmlLabels': false, 'padding': 18, 'nodeSpacing': 34, 'rankSpacing': 30 }
+}}%%
+flowchart TD
+  TRIGGER[Prompt Devin at Legacy App]
+
+  P1[Phase 1: Intake and Inventory]
+  CK1{{Checkpoint: Approve Scope}}
+  P2[Phase 2: Assessment and Analysis]
+  CK2{{Checkpoint: Approve Assessment}}
+  P3[Phase 3: Translation Mapping]
+  CK3{{Checkpoint: Approve Mapping}}
+  P4[Phase 4: Architecture Proposal]
+  CK4{{Checkpoint: Approve Architecture}}
+  P5[Phase 5: Implementation]
+  CK5{{Checkpoint: Approve PR}}
+  P6[Phase 6: Testing and Validation]
+  CK6{{Checkpoint: Approve Validation}}
+  P7[Phase 7: Output and Release]
+  CK7{{Checkpoint: Approve Release}}
+  DONE[Modernized App Released]
+
+  TRIGGER --> P1
+  P1 --> CK1
+  CK1 --> P2
+  P2 --> CK2
+  CK2 --> P3
+  P3 --> CK3
+  CK3 --> P4
+  P4 --> CK4
+  CK4 --> P5
+  P5 --> CK5
+  CK5 --> P6
+  P6 --> CK6
+  CK6 --> P7
+  P7 --> CK7
+  CK7 --> DONE
+
+  classDef trigger fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#064e3b;
+  classDef phase fill:#dbeafe,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a;
+  classDef checkpoint fill:#fef3c7,stroke:#f59e0b,stroke-width:3px,color:#92400e;
+  classDef done fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#134e4a;
+
+  class TRIGGER trigger;
+  class P1,P2,P3,P4,P5,P6,P7 phase;
+  class CK1,CK2,CK3,CK4,CK5,CK6,CK7 checkpoint;
+  class DONE done;
+      </pre>
+    </div>
+  </main>
+
+  <div class="legend">
+    <div class="legend-inner">
+      <span class="legend-title">Legend</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#d1fae5;border:1px solid #059669;"></span> Trigger (presenter prompts Devin)</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#dbeafe;border:1px solid #3b82f6;"></span> Automated phase (Devin)</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fef3c7;border:1px solid #f59e0b;"></span> Human checkpoint (approval gate)</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#ccfbf1;border:1px solid #0d9488;"></span> Release</span>
+      <span class="legend-note">Hexagonal amber nodes are <strong>human-in-the-loop checkpoints</strong>. Devin pauses at each gate; a human (Engineering Lead, Software Architect, Reviewer, QA, or Release Manager) reviews the phase output and either approves to continue or requests changes, sending the work back to the prior phase. No phase proceeds without explicit human approval.</span>
+    </div>
+  </div>
+
+  <footer>Open this file directly in any browser &mdash; Mermaid renders via CDN, no build step required.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'loose',
+      flowchart: { htmlLabels: false, curve: 'basis', useMaxWidth: false }
+    });
+  </script>
+</body>
+</html>

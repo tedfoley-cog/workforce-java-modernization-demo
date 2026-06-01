@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workforce Modernization — Phase &amp; Checkpoint Board</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f5f7fa; color: #1e293b; }
+
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: #fff; padding: 1.75rem 2rem 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+    header h1 { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; }
+    header .stacks { margin-top: .6rem; font-size: .9rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    header .pill { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 9999px; padding: .15rem .7rem; font-size: .8rem; }
+    header .arrow { color: #38bdf8; font-weight: 700; }
+
+    .container { max-width: 1080px; margin: 1.75rem auto; padding: 0 1rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+    .stat { background: #fff; border-radius: 12px; padding: 1.25rem 1.4rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-left: 4px solid #3b82f6; }
+    .stat.amber { border-left-color: #f59e0b; }
+    .stat.green { border-left-color: #10b981; }
+    .stat .label { font-size: .75rem; color: #64748b; text-transform: uppercase; letter-spacing: .05em; }
+    .stat .value { font-size: 1.9rem; font-weight: 700; margin-top: .25rem; }
+
+    .progress { height: 10px; background: #e2e8f0; border-radius: 9999px; overflow: hidden; margin: .6rem 0 1.75rem; }
+    .progress > span { display: block; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); width: 0; transition: width .4s ease; }
+
+    .timeline { position: relative; }
+
+    /* Phase card */
+    .phase { background: #fff; border-radius: 12px; padding: 1.1rem 1.35rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-left: 5px solid #3b82f6; }
+    .phase .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .phase .pid { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #1e3a5f; color: #fff; font-size: .8rem; font-weight: 700; flex-shrink: 0; }
+    .phase h3 { font-size: 1.05rem; color: #0f172a; }
+    .phase p { font-size: .88rem; color: #475569; margin-top: .35rem; }
+    .phase .outputs { margin-top: .55rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+    .phase .chip { font-size: .72rem; background: #eef2ff; color: #3730a3; border-radius: 6px; padding: .15rem .5rem; }
+    .phase.done { border-left-color: #10b981; }
+    .phase.in_progress { border-left-color: #f59e0b; }
+
+    /* Checkpoint gate — visually distinct (amber, diamond marker) */
+    .gate { margin: .55rem auto; max-width: 760px; background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 12px; padding: .85rem 1.1rem; display: flex; align-items: center; gap: .9rem; }
+    .gate .diamond { width: 26px; height: 26px; background: #f59e0b; transform: rotate(45deg); flex-shrink: 0; box-shadow: 0 0 0 4px rgba(245,158,11,.18); }
+    .gate .gtext { flex: 1; }
+    .gate .gtitle { font-weight: 700; color: #92400e; font-size: .92rem; }
+    .gate .gmeta { font-size: .8rem; color: #b45309; margin-top: .15rem; }
+    .gate.approved { background: #ecfdf5; border-color: #10b981; }
+    .gate.approved .diamond { background: #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,.18); }
+    .gate.approved .gtitle, .gate.approved .gmeta { color: #065f46; }
+    .gate.awaiting_approval { box-shadow: 0 0 0 3px rgba(245,158,11,.15); }
+
+    .connector { width: 2px; height: 14px; background: #cbd5e1; margin: 0 auto; }
+
+    .badge { display: inline-block; padding: .2rem .6rem; border-radius: 9999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; flex-shrink: 0; }
+    .b-pending { background: #f1f5f9; color: #64748b; }
+    .b-in_progress { background: #fef3c7; color: #92400e; }
+    .b-done { background: #d1fae5; color: #065f46; }
+    .b-locked { background: #f1f5f9; color: #94a3b8; }
+    .b-awaiting_approval { background: #fef3c7; color: #92400e; }
+    .b-approved { background: #d1fae5; color: #065f46; }
+
+    .legend { max-width: 1080px; margin: 2rem auto 0; }
+    .legend-inner { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.1rem 1.5rem; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .legend-title { font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; }
+    .legend-item { display: flex; align-items: center; gap: .45rem; font-size: .82rem; color: #334155; }
+    .sw { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+    .sw.phase { background: #3b82f6; }
+    .sw.gate { background: #f59e0b; transform: rotate(45deg); border-radius: 2px; }
+    .sw.done { background: #10b981; }
+
+    footer { text-align: center; color: #94a3b8; font-size: .8rem; padding: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Workforce Modernization — Phase &amp; Checkpoint Board</h1>
+  <div class="stacks">
+    <span class="pill" id="src">Java 8 · Spring Boot 2.7</span>
+    <span class="arrow">→</span>
+    <span class="pill" id="tgt">Java 21 · Spring Boot 3.x</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="cards">
+    <div class="stat"><div class="label">Overall Status</div><div class="value" id="statStatus" style="font-size:1.25rem;">—</div></div>
+    <div class="stat green"><div class="label">Phases Complete</div><div class="value" id="statPhases">0 / 7</div></div>
+    <div class="stat amber"><div class="label">Checkpoints Approved</div><div class="value" id="statChecks">0 / 7</div></div>
+    <div class="stat"><div class="label">Progress</div><div class="value" id="statPct">0%</div></div>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="legend">
+    <div class="legend-inner">
+      <span class="legend-title">Legend</span>
+      <span class="legend-item"><span class="sw phase"></span> Automated phase (Devin)</span>
+      <span class="legend-item"><span class="sw gate"></span> Human checkpoint (approval gate)</span>
+      <span class="legend-item"><span class="sw done"></span> Complete / approved</span>
+      <span class="legend-item"><span class="badge b-awaiting_approval">awaiting approval</span> needs a human</span>
+    </div>
+  </div>
+</div>
+
+<footer id="updated">Live board — Devin updates dashboard/state.json as it advances through each phase.</footer>
+
+<script>
+  // Inlined default so the board renders when opened directly as a file://.
+  // When served over http, state.json is fetched and overrides this (live updates).
+  var DEFAULT_STATE = {
+    project: "Globex Workforce — Java 8 to Java 21 Modernization",
+    source_stack: "Java 8 · Spring Boot 2.7 · javax.* · XML config · WAR",
+    target_stack: "Java 21 · Spring Boot 3.x · jakarta.* · Java config · JAR",
+    status: "not_started", current_phase: 0, updated: "",
+    phases: [
+      { id: 1, name: "Intake & Inventory", status: "pending", summary: "Point Devin at the legacy app; enumerate modules, build files, configs.", outputs: ["File/module inventory", "Build & dependency manifest"] },
+      { id: 2, name: "Assessment & Analysis", status: "pending", summary: "Comprehend the codebase; inventory deprecations and score complexity.", outputs: ["Deprecation report", "API surface inventory", "Complexity scores"] },
+      { id: 3, name: "Comparison & Translation Mapping", status: "pending", summary: "Map each legacy construct to its modern equivalent.", outputs: ["docs/modernization-mapping.md (reviewed)"] },
+      { id: 4, name: "Gap ID & Architecture Proposal", status: "pending", summary: "Identify risks/gaps and propose the Java 21 + Boot 3 target architecture.", outputs: ["Gap & risk register", "Target architecture proposal"] },
+      { id: 5, name: "Implementation", status: "pending", summary: "Push one button: Devin performs the upgrade into modern-app/.", outputs: ["Modernized source", "Modernization PR"] },
+      { id: 6, name: "Testing & Validation", status: "pending", summary: "Generate & run tests; behavioral-equivalence checks; fix loop.", outputs: ["JUnit 5 suite", "Equivalence report", "Green build"] },
+      { id: 7, name: "Output & Release", status: "pending", summary: "Modernized app plus release docs for a human software-delivery process.", outputs: ["Release notes", "Migration changelog", "Merge-ready PR"] }
+    ],
+    checkpoints: [
+      { id: 1, after_phase: 1, name: "Human reviews scope", role: "Engineering Lead", status: "locked", approved_by: null, decision: "Confirm the target app and modernization boundaries." },
+      { id: 2, after_phase: 2, name: "Human reviews assessment", role: "Engineering Lead", status: "locked", approved_by: null, decision: "Accept the deprecation/complexity findings before mapping." },
+      { id: 3, after_phase: 3, name: "Architect approves modernization mapping", role: "Software Architect", status: "locked", approved_by: null, decision: "Sign off on the legacy to modern construct mapping." },
+      { id: 4, after_phase: 4, name: "Architect signs off on architecture", role: "Software Architect", status: "locked", approved_by: null, decision: "Approve the proposed Java 21 + Boot 3 target architecture." },
+      { id: 5, after_phase: 5, name: "Human reviews & approves PR", role: "Reviewer / Tech Lead", status: "locked", approved_by: null, decision: "Review the modernization diff before validation." },
+      { id: 6, after_phase: 6, name: "Human reviews validation", role: "QA / Tech Lead", status: "locked", approved_by: null, decision: "Confirm tests and behavioral equivalence pass." },
+      { id: 7, after_phase: 7, name: "Human approves release", role: "Release Manager", status: "locked", approved_by: null, decision: "Approve merge and release of the modernized app." }
+    ]
+  };
+
+  function titleCase(s) { return (s || "").replace(/_/g, " "); }
+
+  function render(state) {
+    document.getElementById("title").textContent = state.project || "Workforce Modernization";
+    if (state.source_stack) document.getElementById("src").textContent = state.source_stack;
+    if (state.target_stack) document.getElementById("tgt").textContent = state.target_stack;
+
+    var phases = state.phases || [];
+    var checks = state.checkpoints || [];
+    var phasesDone = phases.filter(function (p) { return p.status === "done"; }).length;
+    var checksApproved = checks.filter(function (c) { return c.status === "approved"; }).length;
+    var total = phases.length + checks.length;
+    var completed = phasesDone + checksApproved;
+    var pct = total ? Math.round((completed / total) * 100) : 0;
+
+    document.getElementById("statStatus").textContent = titleCase(state.status || "—");
+    document.getElementById("statPhases").textContent = phasesDone + " / " + phases.length;
+    document.getElementById("statChecks").textContent = checksApproved + " / " + checks.length;
+    document.getElementById("statPct").textContent = pct + "%";
+    document.getElementById("bar").style.width = pct + "%";
+    if (state.updated) {
+      document.getElementById("updated").textContent =
+        "Last updated " + state.updated + " — Devin updates dashboard/state.json as it advances through each phase.";
+    }
+
+    var byAfter = {};
+    checks.forEach(function (c) { byAfter[c.after_phase] = c; });
+
+    var tl = document.getElementById("timeline");
+    tl.innerHTML = "";
+
+    phases.forEach(function (p, idx) {
+      var card = document.createElement("div");
+      card.className = "phase " + p.status;
+      var outputs = (p.outputs || []).map(function (o) {
+        return '<span class="chip">' + o + "</span>";
+      }).join("");
+      card.innerHTML =
+        '<div class="row">' +
+          '<div style="display:flex;align-items:flex-start;gap:.7rem;">' +
+            '<span class="pid">' + p.id + "</span>" +
+            "<div><h3>" + p.name + "</h3><p>" + p.summary + "</p>" +
+            '<div class="outputs">' + outputs + "</div></div>" +
+          "</div>" +
+          '<span class="badge b-' + p.status + '">' + titleCase(p.status) + "</span>" +
+        "</div>";
+      tl.appendChild(card);
+
+      var gate = byAfter[p.id];
+      if (gate) {
+        tl.appendChild(connector());
+        var g = document.createElement("div");
+        g.className = "gate " + gate.status;
+        var who = gate.approved_by ? (" · approved by " + gate.approved_by)
+                                   : (" · " + gate.role);
+        g.innerHTML =
+          '<div class="diamond"></div>' +
+          '<div class="gtext"><div class="gtitle">CHECKPOINT ' + gate.id + ": " + gate.name + "</div>" +
+          '<div class="gmeta">' + gate.decision + who + "</div></div>" +
+          '<span class="badge b-' + gate.status + '">' + titleCase(gate.status) + "</span>";
+        tl.appendChild(g);
+        if (idx < phases.length - 1) tl.appendChild(connector());
+      } else if (idx < phases.length - 1) {
+        tl.appendChild(connector());
+      }
+    });
+  }
+
+  function connector() {
+    var c = document.createElement("div");
+    c.className = "connector";
+    return c;
+  }
+
+  render(DEFAULT_STATE);
+  fetch("state.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) { if (s) render(s); })
+    .catch(function () { /* file:// — keep inlined default */ });
+</script>
+
+</body>
+</html>

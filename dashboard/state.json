@@ -1,0 +1,124 @@
+{
+  "project": "Globex Workforce — Java 8 to Java 21 Modernization",
+  "source_stack": "Java 8 · Spring Boot 2.7 · javax.* · XML config · WAR",
+  "target_stack": "Java 21 · Spring Boot 3.x · jakarta.* · Java config · JAR",
+  "status": "not_started",
+  "current_phase": 0,
+  "updated": "2026-06-01T00:00:00Z",
+  "phases": [
+    {
+      "id": 1,
+      "name": "Intake & Inventory",
+      "status": "pending",
+      "summary": "Point Devin at the legacy app; enumerate modules, build files, configs.",
+      "outputs": ["File/module inventory", "Build & dependency manifest"]
+    },
+    {
+      "id": 2,
+      "name": "Assessment & Analysis",
+      "status": "pending",
+      "summary": "Comprehend the codebase; inventory deprecations and score complexity.",
+      "outputs": ["Deprecation report", "API surface inventory", "Complexity scores"]
+    },
+    {
+      "id": 3,
+      "name": "Comparison & Translation Mapping",
+      "status": "pending",
+      "summary": "Map each legacy construct to its modern equivalent.",
+      "outputs": ["docs/modernization-mapping.md (reviewed)"]
+    },
+    {
+      "id": 4,
+      "name": "Gap ID & Architecture Proposal",
+      "status": "pending",
+      "summary": "Identify risks/gaps and propose the Java 21 + Boot 3 target architecture.",
+      "outputs": ["Gap & risk register", "Target architecture proposal"]
+    },
+    {
+      "id": 5,
+      "name": "Implementation",
+      "status": "pending",
+      "summary": "Push one button: Devin performs the upgrade into modern-app/.",
+      "outputs": ["Modernized source", "Modernization PR"]
+    },
+    {
+      "id": 6,
+      "name": "Testing & Validation",
+      "status": "pending",
+      "summary": "Generate & run tests; behavioral-equivalence checks; fix loop.",
+      "outputs": ["JUnit 5 suite", "Equivalence report", "Green build"]
+    },
+    {
+      "id": 7,
+      "name": "Output & Release",
+      "status": "pending",
+      "summary": "Modernized app plus release docs for a human software-delivery process.",
+      "outputs": ["Release notes", "Migration changelog", "Merge-ready PR"]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": 1,
+      "after_phase": 1,
+      "name": "Human reviews scope",
+      "role": "Engineering Lead",
+      "status": "locked",
+      "approved_by": null,
+      "decision": "Confirm the target app and modernization boundaries."
+    },
+    {
+      "id": 2,
+      "after_phase": 2,
+      "name": "Human reviews assessment",
+      "role": "Engineering Lead",
+      "status": "locked",
+      "approved_by": null,
+      "decision": "Accept the deprecation/complexity findings before mapping."
+    },
+    {
+      "id": 3,
+      "after_phase": 3,
+      "name": "Architect approves modernization mapping",
+      "role": "Software Architect",
+      "status": "locked",
+      "approved_by": null,
+      "decision": "Sign off on the legacy to modern construct mapping."
+    },
+    {
+      "id": 4,
+      "after_phase": 4,
+      "name": "Architect signs off on architecture",
+      "role": "Software Architect",
+      "status": "locked",
+      "approved_by": null,
+      "decision": "Approve the proposed Java 21 + Boot 3 target architecture."
+    },
+    {
+      "id": 5,
+      "after_phase": 5,
+      "name": "Human reviews & approves PR",
+      "role": "Reviewer / Tech Lead",
+      "status": "locked",
+      "approved_by": null,
+      "decision": "Review the modernization diff before validation."
+    },
+    {
+      "id": 6,
+      "after_phase": 6,
+      "name": "Human reviews validation",
+      "role": "QA / Tech Lead",
+      "status": "locked",
+      "approved_by": null,
+      "decision": "Confirm tests and behavioral equivalence pass."
+    },
+    {
+      "id": 7,
+      "after_phase": 7,
+      "name": "Human approves release",
+      "role": "Release Manager",
+      "status": "locked",
+      "approved_by": null,
+      "decision": "Approve merge and release of the modernized app."
+    }
+  ]
+}
