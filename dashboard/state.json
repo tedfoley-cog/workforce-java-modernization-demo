@@ -3,8 +3,8 @@
   "source_stack": "Java 8 · Spring Boot 2.7 · javax.* · XML config · WAR",
   "target_stack": "Java 21 · Spring Boot 3.x · jakarta.* · Java config · JAR",
   "status": "in_progress",
-  "current_phase": 1,
-  "updated": "2026-06-01T17:00:00Z",
+  "current_phase": 2,
+  "updated": "2026-06-01T17:10:00Z",
   "phases": [
     {
       "id": 1,
@@ -16,9 +16,9 @@
     {
       "id": 2,
       "name": "Assessment & Analysis",
-      "status": "pending",
+      "status": "done",
       "summary": "Comprehend the codebase; inventory deprecations and score complexity.",
-      "outputs": ["Deprecation report", "API surface inventory", "Complexity scores"]
+      "outputs": ["Deprecation report", "API surface inventory", "Complexity scores", "docs/phase2-assessment.md"]
     },
     {
       "id": 3,
@@ -62,8 +62,8 @@
       "after_phase": 1,
       "name": "Human reviews scope",
       "role": "Engineering Lead",
-      "status": "awaiting_approval",
-      "approved_by": null,
+      "status": "approved",
+      "approved_by": "Engineering Lead",
       "decision": "Confirm the target app and modernization boundaries."
     },
     {
@@ -71,7 +71,7 @@
       "after_phase": 2,
       "name": "Human reviews assessment",
       "role": "Engineering Lead",
-      "status": "locked",
+      "status": "awaiting_approval",
       "approved_by": null,
       "decision": "Accept the deprecation/complexity findings before mapping."
     },
