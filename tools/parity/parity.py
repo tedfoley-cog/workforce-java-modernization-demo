@@ -28,6 +28,7 @@ def cases():
     yield "employees-list", "/api/employees", "json"
     for i in EMPLOYEE_IDS:
         yield f"employee-{i}", f"/api/employees/{i}", "json"
+    yield "employees-list-trailing-slash", "/api/employees/", "json"
     yield "employee-unknown", "/api/employees/999", "json"
     yield "employee-bad-id", "/api/employees/abc", "json"
     for i in EMPLOYEE_IDS:

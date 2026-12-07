@@ -52,6 +52,12 @@ class LegacyApiContractTest {
         mvc.perform(get("/api/payroll/payslip/999")).andExpect(status().isNotFound());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"/api/employees/", "/api/employees/1/", "/api/payroll/payslip/1/", "/api/leave/pending/", "/dashboard/"})
+    void trailingSlashUrlsStillResolve(String path) throws Exception {
+        mvc.perform(get(path)).andExpect(status().isOk());
+    }
+
     private void assertGolden(String path, String golden) throws Exception {
         var expected = new ClassPathResource("golden/api/" + golden + ".json").getContentAsString(StandardCharsets.UTF_8);
         mvc.perform(get(path)).andExpect(status().isOk()).andExpect(content().json(expected, true));
