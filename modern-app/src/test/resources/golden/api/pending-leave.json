@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "employee": {
+      "id": 3,
+      "employeeNumber": "E-0003",
+      "firstName": "Wei",
+      "lastName": "Chen",
+      "email": "wei.chen@globex.example",
+      "hireDate": "2021-11-22",
+      "annualSalary": 76000.0,
+      "status": "ON_LEAVE",
+      "accruedLeaveDays": 8,
+      "department": {
+        "id": 2,
+        "code": "FIN",
+        "name": "Finance",
+        "costCenter": "CC-2000"
+      }
+    },
+    "leaveType": "SICK",
+    "startDate": "2024-05-20",
+    "endDate": "2024-05-24",
+    "status": "PENDING"
+  },
+  {
+    "id": 2,
+    "employee": {
+      "id": 2,
+      "employeeNumber": "E-0002",
+      "firstName": "James",
+      "lastName": "Becker",
+      "email": "james.becker@globex.example",
+      "hireDate": "2019-07-01",
+      "annualSalary": 98000.0,
+      "status": "ACTIVE",
+      "accruedLeaveDays": 12,
+      "department": {
+        "id": 1,
+        "code": "ENG",
+        "name": "Engineering",
+        "costCenter": "CC-1000"
+      }
+    },
+    "leaveType": "VACATION",
+    "startDate": "2024-06-10",
+    "endDate": "2024-06-14",
+    "status": "PENDING"
+  }
+]

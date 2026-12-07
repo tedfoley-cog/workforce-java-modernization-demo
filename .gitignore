@@ -15,3 +15,6 @@ target/
 
 # Logs
 *.log
+
+# Parity harness output
+tools/parity/out/
