@@ -1,6 +1,8 @@
 package com.globex.workforce.config;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -15,10 +17,10 @@ import java.util.List;
 @ConfigurationProperties(prefix = "workforce.payroll")
 public record PayrollProperties(
         @Positive int periodsPerYear,
-        @NotNull BigDecimal socialContributionRate,
-        @NotNull BigDecimal overtimeMultiplier,
+        @NotNull @DecimalMin("0") @DecimalMax("1") BigDecimal socialContributionRate,
+        @NotNull @DecimalMin("1") BigDecimal overtimeMultiplier,
         @NotEmpty List<@Valid TaxBracket> incomeTaxBrackets,
-        @NotNull BigDecimal topIncomeTaxRate) {
+        @NotNull @DecimalMin("0") @DecimalMax("1") BigDecimal topIncomeTaxRate) {
 
     public PayrollProperties {
         incomeTaxBrackets = List.copyOf(incomeTaxBrackets);
@@ -30,6 +32,6 @@ public record PayrollProperties(
     }
 
     /** A bracket applies when annualized gross is at or below {@code upTo}. */
-    public record TaxBracket(@NotNull BigDecimal upTo, @NotNull BigDecimal rate) {
+    public record TaxBracket(@NotNull BigDecimal upTo, @NotNull @DecimalMin("0") @DecimalMax("1") BigDecimal rate) {
     }
 }
