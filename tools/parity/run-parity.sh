@@ -16,9 +16,9 @@ if [[ "${SKIP_BUILD:-0}" != 1 ]]; then
   (cd "$ROOT/modern-app" && JAVA_HOME="$JAVA21_HOME" mvn -B -ntp -q -DskipTests package)
 fi
 
-"$JAVA8_HOME/bin/java" -jar "$ROOT/legacy-app/target/workforce-monolith.war" --server.port="$LEGACY_PORT" >"$OUT/legacy.log" 2>&1 &
+"$JAVA8_HOME/bin/java" -jar "$ROOT/legacy-app/target/workforce-monolith.war" --server.port="$LEGACY_PORT" --server.address=127.0.0.1 >"$OUT/legacy.log" 2>&1 &
 LEGACY_PID=$!
-"$JAVA21_HOME/bin/java" -jar "$ROOT/modern-app/target/workforce-platform.jar" --server.port="$MODERN_PORT" >"$OUT/modern.log" 2>&1 &
+"$JAVA21_HOME/bin/java" -jar "$ROOT/modern-app/target/workforce-platform.jar" --server.port="$MODERN_PORT" --server.address=127.0.0.1 >"$OUT/modern.log" 2>&1 &
 MODERN_PID=$!
 if [[ "${KEEP_RUNNING:-0}" != 1 ]]; then
   trap 'kill $LEGACY_PID $MODERN_PID 2>/dev/null || true' EXIT
