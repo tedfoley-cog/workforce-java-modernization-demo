@@ -14,6 +14,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -114,6 +115,8 @@ def normalise(kind, status, body):
     try:
         data = json.loads(body)
     except ValueError:
+        # Whitelabel error pages embed the render time; drop it so identical errors compare equal.
+        body = re.sub(r"<div id='created'>.*?</div>", "", body, flags=re.S)
         return {"non_json_body": body.strip()[:2000]}
     if status >= 400 and isinstance(data, dict):
         data = {k: v for k, v in data.items() if k not in VOLATILE_ERROR_KEYS and k != "trace"}
