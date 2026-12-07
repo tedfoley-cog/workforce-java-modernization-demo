@@ -5,7 +5,7 @@ with the same HTTP contract, the same dashboard, and the same payroll / leave ma
 
 ```bash
 cd modern-app
-JAVA_HOME=/path/to/jdk-21 mvn verify          # 9,003 tests: unit, golden-master, API contract, ArchUnit
+JAVA_HOME=/path/to/jdk-21 mvn verify          # 9,011 tests: unit, golden-master, API contract, ArchUnit
 java -jar target/workforce-platform.jar       # http://localhost:8081/dashboard  (PORT env overrides)
 ```
 
