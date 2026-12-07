@@ -32,8 +32,7 @@ public class LeaveAccrualService {
         if (months < leaveProperties.accrualWaitingMonths()) {
             return 0;
         }
-        double perMonth = leaveProperties.annualVacationDays() / 12.0;
-        return (int) Math.floor(perMonth * months);
+        return leaveProperties.annualVacationDays() * months / 12;
     }
 
     /** Recompute and persist the accrued-leave balance for an employee; returns the new balance. */
