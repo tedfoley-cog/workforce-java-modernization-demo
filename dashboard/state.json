@@ -2,58 +2,81 @@
   "project": "Globex Workforce — Java 8 to Java 21 Modernization",
   "source_stack": "Java 8 · Spring Boot 2.7 · javax.* · XML config · WAR",
   "target_stack": "Java 21 · Spring Boot 3.x · jakarta.* · Java config · JAR",
-  "status": "not_started",
-  "current_phase": 0,
-  "updated": "2026-06-01T00:00:00Z",
+  "status": "in_progress",
+  "current_phase": 6,
+  "updated": "2026-12-07T18:10:00Z",
   "phases": [
     {
       "id": 1,
       "name": "Intake & Inventory",
-      "status": "pending",
+      "status": "done",
       "summary": "Point Devin at the legacy app; enumerate modules, build files, configs.",
-      "outputs": ["File/module inventory", "Build & dependency manifest"]
+      "outputs": [
+        "File/module inventory",
+        "Build & dependency manifest"
+      ]
     },
     {
       "id": 2,
       "name": "Assessment & Analysis",
-      "status": "pending",
+      "status": "done",
       "summary": "Comprehend the codebase; inventory deprecations and score complexity.",
-      "outputs": ["Deprecation report", "API surface inventory", "Complexity scores"]
+      "outputs": [
+        "Deprecation report",
+        "API surface inventory",
+        "Complexity scores"
+      ]
     },
     {
       "id": 3,
       "name": "Comparison & Translation Mapping",
-      "status": "pending",
+      "status": "done",
       "summary": "Map each legacy construct to its modern equivalent.",
-      "outputs": ["docs/modernization-mapping.md (reviewed)"]
+      "outputs": [
+        "docs/modernization-mapping.md (reviewed)"
+      ]
     },
     {
       "id": 4,
       "name": "Gap ID & Architecture Proposal",
-      "status": "pending",
+      "status": "done",
       "summary": "Identify risks/gaps and propose the Java 21 + Boot 3 target architecture.",
-      "outputs": ["Gap & risk register", "Target architecture proposal"]
+      "outputs": [
+        "Gap & risk register",
+        "Target architecture proposal"
+      ]
     },
     {
       "id": 5,
       "name": "Implementation",
-      "status": "pending",
+      "status": "done",
       "summary": "Push one button: Devin performs the upgrade into modern-app/.",
-      "outputs": ["Modernized source", "Modernization PR"]
+      "outputs": [
+        "modern-app/ (Java 21 + Spring Boot 3.3)",
+        "Modernization PR"
+      ]
     },
     {
       "id": 6,
       "name": "Testing & Validation",
-      "status": "pending",
+      "status": "in_progress",
       "summary": "Generate & run tests; behavioral-equivalence checks; fix loop.",
-      "outputs": ["JUnit 5 suite", "Equivalence report", "Green build"]
+      "outputs": [
+        "JUnit 5 suite: 9,011 tests (golden-master, API contract, ArchUnit)",
+        "tools/parity live equivalence report: 28/29 identical + 1 documented fix (WF-MOD-01)",
+        "Green build"
+      ]
     },
     {
       "id": 7,
       "name": "Output & Release",
       "status": "pending",
       "summary": "Modernized app plus release docs for a human software-delivery process.",
-      "outputs": ["Release notes", "Migration changelog", "Merge-ready PR"]
+      "outputs": [
+        "Release notes",
+        "Migration changelog",
+        "Merge-ready PR"
+      ]
     }
   ],
   "checkpoints": [

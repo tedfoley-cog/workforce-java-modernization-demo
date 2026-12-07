@@ -1,0 +1,8 @@
+{
+  "leave-balance-unknown-employee": {
+    "legacy_status": 500,
+    "modern_status": 404,
+    "finding": "WF-MOD-01",
+    "reason": "Legacy LeaveAccrualService.refreshBalance returns null for an unknown employee and LeaveController dereferences it (NullPointerException -> HTTP 500). The modern service throws EmployeeNotFoundException -> HTTP 404, matching the other employee-scoped endpoints."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "employeeNumber": "E-0001",
+  "fullName": "Maria Alvarez",
+  "grossPay": 5500.0,
+  "socialContribution": 420.75,
+  "incomeTax": 1320.0,
+  "netPay": 3759.25
+}

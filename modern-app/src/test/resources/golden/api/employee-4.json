@@ -1,0 +1,8 @@
+{
+  "id": 4,
+  "employeeNumber": "E-0004",
+  "fullName": "Aisha Diallo",
+  "email": "aisha.diallo@globex.example",
+  "department": "Finance",
+  "status": "ACTIVE"
+}

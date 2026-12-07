@@ -1,0 +1,8 @@
+{
+  "id": 6,
+  "employeeNumber": "E-0006",
+  "fullName": "Priya Fernandes",
+  "email": "priya.fernandes@globex.example",
+  "department": "Operations",
+  "status": "TERMINATED"
+}

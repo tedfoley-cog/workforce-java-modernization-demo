@@ -1,0 +1,8 @@
+{
+  "id": 3,
+  "employeeNumber": "E-0003",
+  "fullName": "Wei Chen",
+  "email": "wei.chen@globex.example",
+  "department": "Finance",
+  "status": "ON_LEAVE"
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Globex Workforce — Dashboard</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f0f2f5; color: #1e293b; }
+        header { background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); color: #fff; padding: 1.5rem 2rem; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+        header h1 { font-size: 1.5rem; font-weight: 600; }
+        header p { color: #94a3b8; font-size: .85rem; margin-top: .25rem; }
+        .nav-links { margin-top: .5rem; }
+        .nav-links a { color: #94a3b8; text-decoration: none; margin-right: 1.5rem; font-size: .85rem; }
+        .nav-links a:hover { color: #fff; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+        .card { background: #fff; border-radius: 10px; padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-left: 4px solid #3b82f6; }
+        .card.green { border-left-color: #10b981; }
+        .card.amber { border-left-color: #f59e0b; }
+        .card.red   { border-left-color: #ef4444; }
+        .card .label { font-size: .8rem; color: #64748b; text-transform: uppercase; letter-spacing: .05em; }
+        .card .value { font-size: 2rem; font-weight: 700; margin-top: .25rem; }
+        h2 { font-size: 1.15rem; margin-bottom: 1rem; color: #334155; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+        th { background: #f8fafc; text-align: left; padding: .75rem 1rem; font-size: .8rem; color: #64748b; text-transform: uppercase; letter-spacing: .03em; border-bottom: 2px solid #e2e8f0; }
+        td { padding: .75rem 1rem; border-bottom: 1px solid #f1f5f9; font-size: .9rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #f8fafc; }
+        .badge { display: inline-block; padding: .2rem .6rem; border-radius: 9999px; font-size: .75rem; font-weight: 600; }
+        .badge-ACTIVE     { background: #d1fae5; color: #065f46; }
+        .badge-ON_LEAVE   { background: #fef3c7; color: #92400e; }
+        .badge-TERMINATED { background: #fee2e2; color: #991b1b; }
+        footer { text-align: center; color: #94a3b8; font-size: .8rem; padding: 1.5rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 th:text="${view.companyName}">Globex Workforce Services</h1>
+    <p>HR, Payroll &amp; Leave Management — Java 21 · Spring Boot 3</p>
+    <div class="nav-links">
+        <a href="/swagger-ui.html">Swagger UI</a>
+        <a href="/h2-console">H2 Console</a>
+        <a href="/api/employees">Employees API</a>
+        <a href="/api/leave/pending">Pending Leave API</a>
+        <a href="/actuator/health">Health</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="cards">
+        <div class="card">
+            <div class="label">Total Employees</div>
+            <div class="value" th:text="${view.stats.totalEmployees}">0</div>
+        </div>
+        <div class="card green">
+            <div class="label">Active</div>
+            <div class="value" th:text="${view.stats.activeEmployees}">0</div>
+        </div>
+        <div class="card amber">
+            <div class="label">On Leave</div>
+            <div class="value" th:text="${view.stats.onLeave}">0</div>
+        </div>
+        <div class="card red">
+            <div class="label">Pending Leave Requests</div>
+            <div class="value" th:text="${view.stats.pendingLeave}">0</div>
+        </div>
+    </div>
+
+    <h2>Employee Roster</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Employee #</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Accrued Leave (days)</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${view.employees}">
+            <td th:text="${e.employeeNumber}">E-0000</td>
+            <td th:text="${e.fullName}">Name</td>
+            <td th:text="${e.department}">Dept</td>
+            <td th:text="${e.accruedLeaveDays}">0</td>
+            <td><span th:classappend="'badge badge-' + ${e.status}" th:text="${e.status}">STATUS</span></td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<footer th:text="'Payroll admin: ' + ${view.adminEmail}">Payroll admin</footer>
+
+</body>
+</html>

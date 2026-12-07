@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "employeeNumber": "E-0001",
+    "fullName": "Maria Alvarez",
+    "email": "maria.alvarez@globex.example",
+    "department": "Engineering",
+    "status": "ACTIVE"
+  },
+  {
+    "id": 2,
+    "employeeNumber": "E-0002",
+    "fullName": "James Becker",
+    "email": "james.becker@globex.example",
+    "department": "Engineering",
+    "status": "ACTIVE"
+  },
+  {
+    "id": 3,
+    "employeeNumber": "E-0003",
+    "fullName": "Wei Chen",
+    "email": "wei.chen@globex.example",
+    "department": "Finance",
+    "status": "ON_LEAVE"
+  },
+  {
+    "id": 4,
+    "employeeNumber": "E-0004",
+    "fullName": "Aisha Diallo",
+    "email": "aisha.diallo@globex.example",
+    "department": "Finance",
+    "status": "ACTIVE"
+  },
+  {
+    "id": 5,
+    "employeeNumber": "E-0005",
+    "fullName": "Tom Egan",
+    "email": "tom.egan@globex.example",
+    "department": "Operations",
+    "status": "ACTIVE"
+  },
+  {
+    "id": 6,
+    "employeeNumber": "E-0006",
+    "fullName": "Priya Fernandes",
+    "email": "priya.fernandes@globex.example",
+    "department": "Operations",
+    "status": "TERMINATED"
+  }
+]
