@@ -62,8 +62,8 @@
       "status": "in_progress",
       "summary": "Generate & run tests; behavioral-equivalence checks; fix loop.",
       "outputs": [
-        "JUnit 5 suite: 9,003 tests (golden-master, API contract, ArchUnit)",
-        "tools/parity live equivalence report: 27/28 identical + 1 documented fix (WF-MOD-01)",
+        "JUnit 5 suite: 9,011 tests (golden-master, API contract, ArchUnit)",
+        "tools/parity live equivalence report: 28/29 identical + 1 documented fix (WF-MOD-01)",
         "Green build"
       ]
     },

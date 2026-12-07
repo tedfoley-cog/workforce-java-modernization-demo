@@ -31,7 +31,7 @@ java -jar target/workforce-platform.jar       # http://localhost:8081/dashboard 
    reproduce every value exactly (`PayrollGoldenMasterTest`, `TenureGoldenMasterTest`).
 2. **API contract** — JSON captured from the running legacy app (`src/test/resources/golden/api`)
    is compared strictly by `LegacyApiContractTest`.
-3. **Live side-by-side** — `tools/parity/run-parity.sh` boots both apps and replays 28 requests
+3. **Live side-by-side** — `tools/parity/run-parity.sh` boots both apps and replays 29 requests
    (APIs, dashboard before/after accrual, OpenAPI surface), writing `tools/parity/out/parity-report.html`.
 4. **Guardrails** — `ModernizationGuardrailsTest` fails the build if `javax.*`, `Date`/`Calendar`,
    field injection, controller→repository/entity dependencies, or non-record DTOs/config come back.
